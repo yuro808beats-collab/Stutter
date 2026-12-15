@@ -1,0 +1,3 @@
+#include "../Source/Capture.h"
+#include <cassert>
+int main(){CaptureBuffer c;c.prepare(100);c.arm();float quiet[10]={},signal[10]={.1f};c.push(quiet,quiet,10);assert(c.phase==CaptureBuffer::waiting&&c.frames==0);c.push(signal,signal,10);assert(c.phase==CaptureBuffer::recording&&c.frames==10);for(int i=0;i<20;i++)c.push(quiet,quiet,10);assert(c.frames==210&&c.phase==CaptureBuffer::recording);c.finish();assert(c.phase==CaptureBuffer::ready&&c.left[0]==.1f);c.arm();c.finish();assert(c.phase==CaptureBuffer::empty);c.arm();for(int i=0;i<605;i++)c.push(signal,signal,10);assert(c.phase==CaptureBuffer::ready&&c.frames==6000);}
