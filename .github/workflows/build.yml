@@ -1,0 +1,42 @@
+name: Build STUTTER VST3 (Windows)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  windows-vst3:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install WebView2 SDK
+        shell: pwsh
+        run: |
+          nuget install Microsoft.Web.WebView2 -Version 1.0.2903.40 -OutputDirectory "$env:GITHUB_WORKSPACE/deps" -NonInteractive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Configure CMake
+        shell: pwsh
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 "-DJUCE_WEBVIEW2_PACKAGE_LOCATION=$env:GITHUB_WORKSPACE/deps"
+      - name: Test capture engine
+        run: |
+          cmake --build build --config Release --target stutter_capture_test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir build -C Release --output-on-failure
+      - name: Build VST3
+        run: cmake --build build --config Release --target STUTTER_VST3 --parallel 2
+      - name: Package plugin
+        shell: pwsh
+        run: |
+          $bundle = Get-Item "build/STUTTER_artefacts/Release/VST3/STUTTER.vst3"
+          if (-not (Test-Path "$($bundle.FullName)/Contents/x86_64-win/STUTTER.vst3")) { throw "VST3 binary missing" }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item $bundle.FullName -Destination dist -Recurse
+          Copy-Item INSTALL.txt dist
+      - name: Downloadable Windows plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: STUTTER-Windows-x64-VST3
+          path: dist/
+          if-no-files-found: error
