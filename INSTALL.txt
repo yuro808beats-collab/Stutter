@@ -1,0 +1,29 @@
+STUTTER V0.8.1 — Windows x64 VST3 (Entwicklungsbuild)
+
+1. Microsoft Edge WebView2 Runtime muss installiert sein (bei Windows 11 normalerweise vorhanden).
+   Offizieller Download: https://developer.microsoft.com/microsoft-edge/webview2/
+2. FL Studio schliessen.
+3. Das KOMPLETTE Verzeichnis STUTTER.vst3 samt Contents nach
+   C:\Program Files\Common Files\VST3\ kopieren.
+   Nicht nur die innere .vst3-Datei kopieren.
+4. FL Studio starten. Options > Manage plugins > Find installed plugins.
+5. STUTTER als Effekt in den Mixer-Slot deiner Vocal-Chain einsetzen (vor oder nach Reverb je nach gewünschtem Signal).
+6. AUTO CAPTURE aktivieren, Vocal abspielen, STOP im Plugin drücken.
+   Die Vocal sollte in der Wellenform erscheinen (Aufnahme maximal 60 Sekunden).
+7. Silbe markieren, Repeats/Effekte bearbeiten. FIT ON BEAT und FX ONLY nach Wunsch aktivieren.
+8. POSITION MEMORY zeigt die Aufnahmeposition, ADD TO FL · ZIEL zeigt die berechnete Clip-Startposition.
+   ADD TO FL speichert die WAV und zeigt sie im Explorer. Sobald das native untere Feld grün ist:
+   DRAG WAV auf eine freie Playlist-Spur an die angezeigte Zielposition ziehen.
+   Passendes Snap-Raster einstellen; bei FIT aus ggf. Snap ausschalten.
+   Kein automatisches Einfügen in die Playlist. QN im Dateinamen = Viertelnoten ab Songstart.
+   Bei fehlenden Host-Timing-Daten oder Tempoänderungen während der Aufnahme ist der Zielpunkt manuell.
+   Exporte liegen in Dokumente\STUTTER Exports.
+   Diese Dateien nicht löschen, wenn sie noch von einem FL-Projekt verwendet werden.
+
+Hinweis: STUTTER ist ein Capture-/Render-Effekt. Er lässt das Originalsignal im Mixer unverändert.
+Die Vorschau PLAY läuft über die eingebettete WebAudio-Ausgabe; bei exklusiven ASIO-Treibern kann
+sie stumm sein. Exportierte Clips können direkt in FL Studio abgehört werden.
+Host-BPM wird im Bereich 10–999 BPM automatisch übernommen, sobald der Host Tempo meldet.
+Audio-Takes und ihre Position werden nicht im FL-Projekt gespeichert. Einstellungen werden gespeichert; exportiere
+wichtige Takes/Clips. Kein Host-Automationsparameter für die einzelnen Web-UI-Regler in dieser Version.
+Native Drag-and-drop-Funktion und FL-Studio-Kompatibilität müssen unter Windows geprüft werden.
